@@ -1,0 +1,8 @@
+streamlit==1.67.0
+pandas>=2.0
+numpy>=1.26
+plotly>=5.20
+matplotlib>=3.8
+fpdf2>=2.7
+requests>=2.31
+python-dotenv>=1.0
