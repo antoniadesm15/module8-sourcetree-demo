@@ -31,7 +31,8 @@ STATSBOMB_BASE_URL = get_setting(
     "https://raw.githubusercontent.com/statsbomb/open-data/master/data")
 DB_PATH = ROOT / get_setting("DB_PATH", "data/football.db")
 # 30 min default: knockout fixtures and line-ups change during a live tournament.
-CACHE_TTL = int(get_setting("CACHE_TTL_SECONDS", "1800"))
+# Guard: a TTL below 60 s would hammer the StatsBomb API on every rerun.
+CACHE_TTL = max(60, int(get_setting("CACHE_TTL_SECONDS", "1800")))
 
 # Tournaments available in both data sources: label -> (competition_id, season_id)
 TOURNAMENTS = {
